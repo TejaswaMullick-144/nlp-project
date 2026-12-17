@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+<a href="/">← Study desk</a><h1>{{ item.title }}</h1>
+<div class="grid"><section class="card"><small>SUMMARY</small>
+{% for sentence in item.result.summary %}<p>{{ sentence }}</p>{% endfor %}
+<details><summary>Original notes</summary>{{ item.source|linebreaksbr }}</details></section>
+<aside><small>KEY TERMS</small><div>{% for term in item.result.keywords %}<em>{{ term }}</em>{% endfor %}</div></aside></div>
+<form method="post" action="#quiz" id="quiz">{% csrf_token %}
+<h2>Quick quiz · {{ questions|length }} questions</h2>
+{% if score != None %}<h2>Your score {{ score }}/{{ questions|length }} · Best {{ item.best }}/{{ questions|length }}</h2><a href="{{ request.path }}#quiz">Try again ↻</a>{% endif %}
+{% for q in questions %}<fieldset class="card"><strong>{{ forloop.counter }}. {{ q.prompt }}</strong>
+<div>{% for c in q.choices %}<label class="choice"><input type="radio" name="{{ forloop.parentloop.counter0 }}" value="{{ c }}" required {% if q.selected == c %}checked{% endif %} {% if score != None %}disabled{% endif %}> {{ c }}</label>{% endfor %}</div>
+{% if score != None %}{% if q.answer == q.selected %}✓ Correct{% else %}<b>Correct answer — {{ q.answer }}</b>{% endif %}{% endif %}</fieldset>{% endfor %}
+{% if score == None %}<button>Check answers →</button>{% endif %}</form>
+<form method="post" onsubmit="return confirm('Delete this study set?')">{% csrf_token %}<button class="link" name="delete">Delete set</button></form>
+{% endblock %}

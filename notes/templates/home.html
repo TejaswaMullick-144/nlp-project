@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block content %}
+<small>01 &nbsp; / &nbsp; CREATE A STUDY SET</small>
+<h1>Turn notes into practice.</h1>
+<p>Get a summary, key terms and a quick quiz from your English notes.</p>
+<div class="grid"><form method="post" class="card">{% csrf_token %}
+{% if error %}<p role="alert">{{ error }}</p>{% endif %}
+<label>Topic (optional)<input name="title" maxlength="100" placeholder="e.g. CPU scheduling" value="{{ request.POST.title }}"></label>
+<div class="row"><label for="source">Study notes</label><button type="button" class="link" id="demo">Try sample notes ↗</button></div>
+<textarea id="source" name="source" minlength="40" maxlength="20000" required placeholder="Paste a paragraph or more. Use full stops or line breaks between sentences.">{{ request.POST.source }}</textarea>
+<div class="row"><label>Summary length <select name="length"><option value="1">1 sentence</option><option selected value="3">3 sentences</option><option value="5">5 sentences</option></select></label><span id="count"></span></div>
+<button class="wide">Create study set &nbsp; →</button></form>
+<aside><small>RECENT SETS</small>
+{% for s in recent %}<a class="entry" href="{% url 'review' s.pk %}">{{ s.title }} <br><span>{{ s.created|date:"d M" }} · Best {{ s.best|default_if_none:"–" }}/{{ s.result.questions|length }}</span></a>
+{% empty %}<p>Your last ten sets will appear here in this browser session.</p>{% endfor %}
+</aside></div>
+<script>
+const box=document.querySelector('#source');
+function count(){document.querySelector('#count').textContent=box.value.trim().split(/\s+/).filter(Boolean).length+' words'}
+box.oninput=count; count();
+document.querySelector('#demo').onclick=()=>{
+ if(box.value.trim()&&!confirm('Replace the current notes with the sample?'))return;
+ document.querySelector('[name=title]').value='Operating systems';
+ box.value='An operating system manages hardware and software resources. The kernel controls access to hardware and memory. CPU scheduling selects the next process to run. Round robin scheduling gives each process a fixed time slice. Virtual memory uses disk storage to extend available memory. A semaphore controls access to shared resources. Deadlock occurs when processes wait indefinitely for resources held by each other.';
+ count();
+}
+</script>
+{% endblock %}

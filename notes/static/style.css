@@ -1,0 +1,25 @@
+*{box-sizing:border-box}
+body{background:#f6f6ef;color:#173b33;font:16px/1.6 system-ui;margin:auto;max-width:1080px;padding:0 5% 80px;overflow-wrap:anywhere}
+header,.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+header{padding:22px 0;border-bottom:1px solid #cbd6cc;margin-bottom:52px}
+header a{font:bold 30px Georgia;text-decoration:none}
+a,.link{color:#086653}
+small,span{font:600 12px monospace;letter-spacing:1px;color:#48655b}
+h1{font:normal clamp(37px,5vw,64px)/1.08 Georgia;margin:14px 0}
+.grid{display:grid;grid-template-columns:2.3fr 1fr;gap:22px;margin:30px 0}
+.card,aside{background:white;padding:25px;border-radius:18px;border:1px solid #dce2da;min-width:0;margin:0 0 16px}
+aside{background:#e1eddd;align-self:start}
+.entry{display:block;border-top:1px solid #bfcfb8;margin-top:15px;padding-top:12px;text-decoration:none;font-weight:600}
+input,textarea,select,button{font:inherit;border:1px solid #cbd6cc;border-radius:9px;padding:10px;color:inherit;background:white}
+input[name=title],textarea,.wide{width:100%;margin:8px 0 18px}
+textarea{height:245px;resize:vertical}
+label{font-weight:600;font-size:14px}
+button{background:#135845;color:white;padding:13px 21px;cursor:pointer}
+button:hover{filter:brightness(1.18)}
+.link{background:none;border:none;text-decoration:underline;font-size:14px;padding:12px 0}
+.wide{margin:24px 0 0}
+em,.choice{display:inline-block;padding:6px 12px;background:#f9fbf6;border:1px solid #cadac7;margin:10px 6px 4px 0;border-radius:24px;font-style:normal}
+.choice,summary{cursor:pointer}
+.choice:has(:checked){background:#cef59e}
+b,[role=alert]{color:#a63c23}
+@media(max-width:730px){.grid{grid-template-columns:1fr}.card,aside{padding:16px}}
